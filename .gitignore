@@ -1,0 +1,4 @@
+.env*
+!.env.example
+Supabase.txt
+_preview-server.js

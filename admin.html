@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f7f3ec"><title>Admin | Aflal Curtain Center</title><meta name="description" content="Aflal Curtain Center project management dashboard."><link rel="icon" href="brand-icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="brand-intro.css"></head>
+<body class="admin-page">
+  <header class="admin-header"><a class="admin-brand" href="index.html">Aflal <span>Project studio</span></a><div class="admin-header-actions"><a href="index.html">View website ↗</a><span data-admin-email class="admin-hidden"></span><button type="button" data-signout class="admin-hidden">Sign out</button></div></header>
+  <main>
+    <section class="admin-gate" data-login-panel>
+      <p class="eyebrow">AFLAL CURTAIN CENTER</p><h1>Welcome back.</h1><p>Sign in to manage completed projects and the public gallery.</p>
+      <form class="admin-form" data-login-form>
+        <div class="form-field"><label for="login-email">Email address</label><input id="login-email" name="email" type="email" autocomplete="username" required disabled></div>
+        <div class="form-field"><label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required disabled></div>
+        <button class="admin-button" type="submit" data-login-submit disabled>Sign in</button>
+      </form><p class="admin-message" data-login-message aria-live="polite">Connecting to Supabase…</p>
+      <div class="admin-denied admin-hidden" data-config-help>The dashboard needs the Supabase URL and publishable key. For a local preview, run <code>node dev-server.cjs</code>; for deployment, set both values in Vercel and redeploy. See <a href="SUPABASE_SETUP.md">setup instructions</a>.</div>
+    </section>
+
+    <section class="admin-wrap admin-hidden" data-dashboard>
+      <div class="admin-title-row"><div><p class="eyebrow">PROJECT STUDIO</p><h1>Completed works</h1><p>Manage the projects visitors see on your website.</p></div><a class="button button-dark" href="Photo.html">View public gallery <span>↗</span></a></div>
+      <div class="admin-stats"><article class="stat-card"><span>Total projects</span><strong data-stat-total>0</strong></article><article class="stat-card"><span>Published</span><strong data-stat-published>0</strong></article><article class="stat-card"><span>Drafts</span><strong data-stat-drafts>0</strong></article></div>
+      <div class="admin-columns">
+        <section class="admin-card"><h2 data-form-heading>Add a project</h2>
+          <form class="admin-form" data-project-form>
+            <input type="hidden" name="id"><input type="hidden" name="existing-image-path"><input type="hidden" name="existing-image-url">
+            <div class="form-field"><label for="project-title">Project title</label><input id="project-title" name="title" maxlength="120" required placeholder="e.g. Hall Design"></div>
+            <div class="form-field"><label for="project-description">Description</label><textarea id="project-description" name="description" maxlength="1200" placeholder="A few details about the finished project"></textarea></div>
+            <div class="form-row"><div class="form-field"><label for="project-category">Category</label><input id="project-category" name="category" maxlength="60" required placeholder="Home, Hall, Blinds…"></div><div class="form-field"><label for="project-date">Completion date</label><input id="project-date" name="completed_at" type="date"></div></div>
+            <div class="form-field"><label for="project-image">Project image</label><input id="project-image" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small style="color:#898578;font-size:9px">JPG, PNG, WEBP or GIF · up to 10 MB. Select a new image when replacing the current one.</small></div>
+            <label class="checkbox-field"><input name="is_published" type="checkbox"><span>Publish this project on the website</span></label>
+            <div class="admin-preview" data-image-preview><img data-preview-image alt="Project image preview"></div>
+            <div class="form-actions"><button class="admin-button" type="submit" data-save-project>Save project</button><button class="admin-button secondary admin-hidden" type="button" data-cancel-edit>Cancel edit</button></div>
+          </form><p class="admin-message" data-form-message aria-live="polite"></p>
+        </section>
+        <section class="admin-card"><div class="project-list-toolbar"><h2 style="margin:0">Your projects</h2><p data-list-count>0 projects</p></div><div class="admin-project-list" data-admin-project-list><div class="admin-empty">Loading projects…</div></div></section>
+      </div>
+    </section>
+  </main>
+  <dialog class="project-dialog" data-admin-preview-dialog><button class="dialog-close" data-admin-preview-close type="button" aria-label="Close project preview">×</button><div class="dialog-image"><img data-admin-preview-image alt=""></div><div class="dialog-content"><p class="eyebrow">PROJECT PREVIEW</p><h2 data-admin-preview-title></h2><p data-admin-preview-description></p></div></dialog>
+  <footer class="admin-footer">Aflal Curtain Center · Project management</footer>
+  <script type="module" src="admin.js"></script>
+</body></html>

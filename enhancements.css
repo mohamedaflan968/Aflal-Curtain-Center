@@ -1,0 +1,37 @@
+.home-page .site-header{background:rgba(31,31,25,.16);color:#fff}
+body:has(.page-shell) .site-header{background:rgba(247,243,236,.96);color:var(--ink)}
+body.nav-open{overflow:hidden}
+.nav-toggle span{transition:transform .2s,opacity .2s}
+.nav-toggle{position:relative;z-index:31}
+.site-nav.open{transform:translateX(0)}
+.nav-toggle[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.hero .hero-image{background-position:center calc(47% + var(--parallax-offset,0px))}
+.video-overlay.open video{width:min(1100px,100%)}
+.video-overlay .video-close{z-index:2}
+.project-card{transform-style:preserve-3d;transition:transform .35s ease}
+.project-card.project-tilt{transform:perspective(1100px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateY(-3px)}
+body:has(.page-shell):not(.admin-page) .page-shell{animation:page-in .28s ease}
+@keyframes page-in{from{opacity:.7}to{opacity:1}}
+@media(max-width:760px){
+  body:has(.page-shell) .site-header{height:72px}
+  .site-header .site-nav{inset:0 auto 0 100%;width:100%;transform:none;transition:left .35s cubic-bezier(.7,0,.2,1)}
+  .site-header .site-nav.open{left:0;transform:none}
+}
+/* Smooth page transition (used by site.js for internal navigation) */
+html.page-leaving body{opacity:0;transition:opacity .18s ease}
+body{transition:opacity .18s ease}
+
+/* Premium image handling */
+img{background:linear-gradient(135deg,#e7e1d6,#d4ccbc)}
+img[loading="lazy"]{content-visibility:auto}
+
+/* Make room showcase explore CTA feel like a premium button */
+.room-collection-link{margin-top:14px;padding:12px 14px;border:1px solid rgba(215,189,141,.45);border-radius:10px;background:rgba(215,189,141,.08)}
+.room-collection-link:hover{background:rgba(215,189,141,.16)}
+
+@media(prefers-reduced-motion:reduce){
+  body:has(.page-shell):not(.admin-page) .page-shell{animation:none}
+  .project-card.project-tilt{transform:none}
+  html.page-leaving body,body{transition:none}
+}
