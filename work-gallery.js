@@ -52,3 +52,33 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft") showLightboxItem(lightboxIndex - 1);
   if (event.key === "ArrowRight") showLightboxItem(lightboxIndex + 1);
 });
+
+// Disable right click
+document.addEventListener("contextmenu", function(e){
+    e.preventDefault();
+});
+
+// Disable developer shortcuts
+document.addEventListener("keydown", function(e){
+
+    // F12
+    if(e.key === "F12"){
+        e.preventDefault();
+    }
+
+    // Ctrl + Shift + I (Inspect)
+    if(e.ctrlKey && e.shiftKey && e.key === "I"){
+        e.preventDefault();
+    }
+
+    // Ctrl + Shift + J (Console)
+    if(e.ctrlKey && e.shiftKey && e.key === "J"){
+        e.preventDefault();
+    }
+
+    // Ctrl + U (View Source)
+    if(e.ctrlKey && e.key === "u"){
+        e.preventDefault();
+    }
+
+});
