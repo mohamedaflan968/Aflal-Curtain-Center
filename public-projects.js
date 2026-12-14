@@ -18,8 +18,9 @@ function createProjectCard(project, index) {
   preview.setAttribute("aria-label", `View ${project.title || "completed project"}`);
   const image = document.createElement("img");
   image.src = project.image_url;
-  image.alt = `${project.title || "Completed curtain project"} by Aflal Curtain Center`;
+  image.alt = `${project.title || "Completed curtain project"} by Aflal Curtain Center in Sri Lanka`;
   image.loading = "lazy";
+  image.decoding = "async";
   const imageIndex = document.createElement("span");
   imageIndex.className = "image-index";
   imageIndex.textContent = String(index + 1).padStart(2, "0");
