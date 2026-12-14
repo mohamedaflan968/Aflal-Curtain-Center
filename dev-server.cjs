@@ -17,6 +17,13 @@ try {
   // The server can still serve the website without local Supabase settings.
 }
 
+// Public defaults so the local preview also works without .env.local.
+// Environment variables and .env.local take priority over these values.
+const publicDefaults = {
+  SUPABASE_URL: "https://raxkiusyudzsyzncjoka.supabase.co",
+  SUPABASE_PUBLISHABLE_KEY: "sb_publishable_zP8aA1PfYzXJ8oLvXBmT9Q_pGeAYsdN"
+};
+
 const mimeTypes = {
   ".css": "text/css; charset=utf-8",
   ".gif": "image/gif",
@@ -43,8 +50,8 @@ const server = http.createServer((req, res) => {
   const requestUrl = new URL(req.url || "/", "http://127.0.0.1");
   if (requestUrl.pathname === "/api/config") {
     if (req.method !== "GET") return sendJson(res, 405, { error: "Method not allowed" });
-    const anonKey = process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || env.SUPABASE_ANON_KEY || env.SUPABASE_PUBLISHABLE_KEY || "";
-    return sendJson(res, 200, { url: process.env.SUPABASE_URL || env.SUPABASE_URL || "", anonKey });
+    const anonKey = process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || env.SUPABASE_ANON_KEY || env.SUPABASE_PUBLISHABLE_KEY || publicDefaults.SUPABASE_PUBLISHABLE_KEY;
+    return sendJson(res, 200, { url: process.env.SUPABASE_URL || env.SUPABASE_URL || publicDefaults.SUPABASE_URL, anonKey });
   }
 
   if (req.method !== "GET" && req.method !== "HEAD") {

@@ -7,6 +7,9 @@ The public site remains a static HTML project. Its small Vercel function returns
 3. In Supabase Authentication, create an admin user with email and password. Copy that user’s UUID from **Authentication → Users**.
 4. In the SQL Editor, grant this user dashboard access by running `insert into public.admin_users (user_id) values ('USER-UUID-HERE') on conflict do nothing;`.
 5. Add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` to the Vercel project’s environment variables for Production and Preview. A legacy `SUPABASE_ANON_KEY` is also accepted. The anon/publishable key is designed for browser use and is constrained by the RLS policies above. Never add a service role key.
+
+   These two public values are also built into `api/config.js` and `dev-server.cjs` as fallbacks, so the dashboard connects even before the Vercel variables are added. Environment variables always win, so changing the Supabase project only requires updating Vercel and redeploying.
+
 6. Redeploy and open `/admin`. Sign in with the Auth user created above.
 
 If you already ran the earlier schema before this permission grant was added, run this once in the SQL Editor:
