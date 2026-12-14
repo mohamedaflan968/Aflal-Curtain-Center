@@ -37,3 +37,58 @@ img{height:auto}
 @media(max-width:430px){.hero{min-height:620px}.hero-note{display:none}.contact-actions .button{width:100%}}
 .project-card img,.collection-card img,.intro-photo img,.gallery-tile img,.work-image-grid img{content-visibility:auto}
 iframe[title="Map showing Aflal Curtain Center in Kattankudy"]{border:0}
+
+
+/* Admin panel responsive enhancements */
+.admin-header{gap:12px;min-height:74px;height:auto;padding:14px 5vw;flex-wrap:wrap}
+.admin-header-actions{flex-wrap:wrap;justify-content:flex-end}
+.admin-title-row{flex-wrap:wrap;align-items:flex-start}
+.admin-title-row .button{flex-shrink:0}
+.admin-card{overflow:hidden}
+.admin-project-row{gap:14px}
+.admin-project-info{min-width:0}
+.admin-project-info h3{line-height:1.25;word-break:break-word}
+.admin-project-info p{line-height:1.5;word-break:break-word}
+.admin-project-actions{align-items:center}
+.admin-project-actions button{min-height:34px;padding:8px 10px}
+.admin-form input,.admin-form textarea,.admin-form select{max-width:100%}
+.admin-preview img{max-height:260px;background:#f3efe7}
+.project-list-toolbar{flex-wrap:wrap}
+@media(max-width:1050px){
+  .admin-title-row{gap:14px}
+  .admin-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .admin-header{padding:12px 18px}
+  .admin-brand span{display:block;margin-left:0;margin-top:4px}
+  .admin-header-actions{width:100%;justify-content:space-between;gap:10px;font-size:10px}
+  .admin-header-actions a,.admin-header-actions button{white-space:nowrap}
+  .admin-wrap{padding:24px 16px 48px}
+  .admin-title-row{flex-direction:column;align-items:flex-start}
+  .admin-title-row .button{width:100%}
+  .admin-stats{grid-template-columns:1fr;gap:10px}
+  .stat-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px}
+  .stat-card strong{margin-top:0;font-size:28px}
+  .admin-columns{gap:14px}
+  .admin-card{padding:18px 16px}
+  .admin-card h2{font-size:21px;margin-bottom:16px}
+  .form-actions{flex-direction:column}
+  .form-actions .admin-button{width:100%;justify-content:center}
+  .project-list-toolbar{flex-direction:column;align-items:flex-start}
+  .admin-project-row{grid-template-columns:72px 1fr;grid-template-areas:"img info" "actions actions";align-items:start;padding:12px}
+  .admin-project-row>img{grid-area:img;width:72px;height:72px;border-radius:2px}
+  .admin-project-info{grid-area:info}
+  .admin-project-actions{grid-area:actions;justify-content:flex-start;width:100%}
+  .admin-project-actions button{flex:1 1 0;min-width:72px}
+  .admin-gate{margin:5vh 16px;padding:24px 18px;max-width:none}
+  .admin-gate h1{font-size:30px}
+}
+@media(max-width:430px){
+  .admin-header-actions{justify-content:flex-start}
+  .admin-header-actions [data-admin-email]{width:100%;order:3;overflow-wrap:anywhere}
+  .admin-project-row{grid-template-columns:64px 1fr}
+  .admin-project-row>img{width:64px;height:64px}
+  .admin-project-actions{flex-direction:column}
+  .admin-project-actions button{width:100%}
+  .dialog-image{height:42vh}
+}
