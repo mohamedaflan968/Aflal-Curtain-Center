@@ -50,10 +50,40 @@ if (!stage || !canvas) {
     tour: stage.querySelector("[data-room-tour]")
   };
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const compact = window.matchMedia("(max-width: 760px)").matches;
+  const compact = window.matchMedia("(max-width: 767px)").matches;
   const windowSpacing = compact ? 2.2 : 2.75;
-  const wideCameraZ = compact ? 8.4 : 9.1;
   const threeUrl = "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js";
+  let hasInteracted = false;
+
+  // The room is authored for a wide canvas. Using the same fixed camera on a
+  // narrow phone crops the curtain group and pushes it behind the info card.
+  // Derive the framing from the real stage size so the whole model stays visible.
+  function framing() {
+    const width = Math.max(1, stage.clientWidth);
+    const height = Math.max(1, stage.clientHeight);
+    if (window.innerWidth > 767) {
+      return { mobile: false, fov: 41, entranceZ: 12.8, approachZ: 7.2, wideZ: 9.1, focusZ: -.05, wideTargetY: 1.58, focusTargetY: 1.86 };
+    }
+    const aspect = width / height;
+    const fov = 52;
+    const tan = Math.tan(fov * Math.PI / 360);
+    const windowPlaneZ = -4.48;
+    // Enough height for all three windows; enough width for the full curtain run.
+    const wideHalf = Math.max(2.45, 4.4 / aspect);
+    // A focused window stays fully visible in the space above the HUD.
+    const focusHalf = Math.max(2.3, 1.6 / aspect);
+    const wideZ = windowPlaneZ + wideHalf / tan;
+    return {
+      mobile: true,
+      fov,
+      entranceZ: wideZ + 3.2,
+      approachZ: wideZ - .9,
+      wideZ,
+      focusZ: windowPlaneZ + focusHalf / tan,
+      wideTargetY: 1.05,
+      focusTargetY: 1.1
+    };
+  }
   let THREE;
   let renderer;
   let scene;
@@ -68,6 +98,7 @@ if (!stage || !canvas) {
   let hoveredIndex = -1;
   let tourToken = 0;
   let tourTimer = 0;
+  let tourActive = false;
   let frameId = 0;
   let lastFrameTime = 0;
   let elapsedSeconds = 0;
@@ -446,6 +477,7 @@ if (!stage || !canvas) {
 
   function stopTour() {
     tourToken += 1;
+    tourActive = false;
     window.clearTimeout(tourTimer);
     tourTimer = 0;
     cameraTween = null;
@@ -454,27 +486,33 @@ if (!stage || !canvas) {
 
   function startTour() {
     stopTour();
+    hasInteracted = true;
     const token = tourToken;
     const leftX = -windowSpacing;
     const rightX = windowSpacing;
+    const frame = framing();
+    const focusY = frame.focusTargetY;
+    const wideY = frame.wideTargetY;
     const stops = [
       // 1) Wide room entrance view
-      { camera: [0, 1.72, 12.8], target: [0, 1.55, -2.2], duration: 1200 },
+      { camera: [0, 1.72, frame.entranceZ], target: [0, frame.mobile ? wideY : 1.55, -2.2], duration: 1200 },
       // 2) Slowly move into the living room and reveal all three curtain designs
-      { camera: [0, 1.68, 7.2], target: [0, 1.72, -3.1], duration: 1700 },
+      { camera: [0, 1.68, frame.approachZ], target: [0, frame.mobile ? wideY : 1.72, -3.1], duration: 1700 },
       // 3) Focus on Curtain 01 (Luxury Modern)
-      { camera: [leftX * .96, 1.66, .35], target: [leftX, 1.9, -4.2], index: 0, duration: 1350 },
+      { camera: [leftX * .96, 1.66, frame.focusZ], target: [leftX, focusY, -4.2], index: 0, duration: 1350 },
       // 4) Transition smoothly towards Curtain 02 (Royal Premium)
-      { camera: [0, 1.66, .35], target: [0, 1.9, -4.2], index: 1, duration: 1250 },
+      { camera: [0, 1.66, frame.focusZ], target: [0, focusY, -4.2], index: 1, duration: 1250 },
       // 5) Move towards Curtain 03 (Modern Elegant)
-      { camera: [rightX * .96, 1.66, .35], target: [rightX, 1.9, -4.2], index: 2, duration: 1250 },
+      { camera: [rightX * .96, 1.66, frame.focusZ], target: [rightX, focusY, -4.2], index: 2, duration: 1250 },
       // 6) Finish with a beautiful wide-angle view of the complete showroom
-      { camera: [0, 1.74, wideCameraZ], target: [0, 1.58, -2.15], index: 2, duration: 1500 }
+      { camera: [0, 1.74, frame.wideZ], target: [0, wideY, -2.15], index: 2, duration: 1500 }
     ];
     let stopIndex = 0;
+    tourActive = true;
     if (ui.tour) ui.tour.textContent = "Room tour playing";
     const visitNext = () => {
       if (token !== tourToken || stopIndex >= stops.length) {
+        if (token === tourToken) tourActive = false;
         if (token === tourToken && ui.tour) ui.tour.textContent = "Replay room tour";
         return;
       }
@@ -489,9 +527,11 @@ if (!stage || !canvas) {
 
   function focusCurtain(index) {
     stopTour();
+    hasInteracted = true;
     setActive(index);
     const x = (index - 1) * windowSpacing;
-    moveCamera([x * .88, 1.62, -.05], [x, 1.86, -4.23], 1150);
+    const frame = framing();
+    moveCamera([x * .88, 1.62, frame.focusZ], [x, frame.focusTargetY, -4.23], 1150);
   }
 
   function getDisplayAtEvent(event) {
@@ -516,11 +556,25 @@ if (!stage || !canvas) {
     if (!renderer || !camera) return;
     const width = Math.max(1, stage.clientWidth);
     const height = Math.max(1, stage.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compact ? 1.1 : 1.45));
+    const small = window.innerWidth <= 767;
+    const frame = framing();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.1 : 1.45));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    camera.fov = compact ? 64 : 41;
+    camera.fov = frame.fov;
     camera.updateProjectionMatrix();
+    // Re-frame immediately after a rotation/resize so the model never stays cropped.
+    if (!cameraTween && !tourActive) {
+      if (hasInteracted) {
+        const x = (activeIndex - 1) * windowSpacing;
+        camera.position.set(x * .88, 1.62, frame.focusZ);
+        currentTarget.set(x, frame.focusTargetY, -4.23);
+      } else {
+        camera.position.set(0, 1.68, frame.mobile ? frame.wideZ : 12.4);
+        currentTarget.set(0, frame.mobile ? frame.wideTargetY : 1.55, -2.05);
+      }
+      camera.lookAt(currentTarget);
+    }
     requestFrame();
   }
 
@@ -598,7 +652,7 @@ if (!stage || !canvas) {
         alpha: false,
         powerPreference: "low-power"
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compact ? 1.1 : 1.45));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 767 ? 1.1 : 1.45));
       renderer.setSize(stage.clientWidth, stage.clientHeight, false);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -606,9 +660,10 @@ if (!stage || !canvas) {
       renderer.shadowMap.enabled = !compact;
       if (!compact) renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-      camera = new THREE.PerspectiveCamera(compact ? 64 : 41, stage.clientWidth / stage.clientHeight, .1, 50);
-      camera.position.set(0, 1.68, 12.4);
-      currentTarget = new THREE.Vector3(0, 1.55, -2.05);
+      const initialFrame = framing();
+      camera = new THREE.PerspectiveCamera(initialFrame.fov, stage.clientWidth / stage.clientHeight, .1, 50);
+      camera.position.set(0, 1.68, initialFrame.mobile ? initialFrame.wideZ : 12.4);
+      currentTarget = new THREE.Vector3(0, initialFrame.mobile ? initialFrame.wideTargetY : 1.55, -2.05);
       camera.lookAt(currentTarget);
       raycaster = new THREE.Raycaster();
       pointer = new THREE.Vector2(0, 0);

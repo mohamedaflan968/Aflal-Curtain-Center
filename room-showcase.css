@@ -299,9 +299,9 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .room-showcase {
-    padding: 72px 16px 54px;
+    padding: 64px 16px 48px;
   }
 
   .room-showcase-heading {
@@ -309,38 +309,80 @@
   }
 
   .room-showcase-heading h2 {
-    font-size: clamp(40px, 10vw, 57px);
+    font-size: clamp(38px, 9.4vw, 56px);
   }
 
   .room-showcase-intro {
     width: auto;
     max-width: 490px;
-    margin: 18px 0 0;
+    margin: 16px 0 0;
+    font-size: 12px;
+    line-height: 1.65;
   }
 
+  /* A near-square stage suits a phone: the previous tall stage left the room
+     as a thin strip and the HUD covered most of the curtain model. */
   .room-stage {
-    height: clamp(470px, 72svh, 650px);
-    min-height: 470px;
-    margin-top: 25px;
+    height: clamp(450px, 96vw, 520px);
+    min-height: 450px;
+    margin-top: 22px;
     border-radius: 13px;
   }
 
   .room-hud {
-    right: 12px;
-    bottom: 12px;
-    left: 12px;
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
     width: auto;
-    padding: 15px;
+    padding: 11px 12px;
+    border-radius: 10px;
+  }
+
+  .room-hud-index {
+    margin: 0 0 3px;
+    font-size: 7px;
   }
 
   .room-hud-copy h3 {
-    font-size: 24px;
+    font-size: 20px;
   }
 
   .room-hud-copy > p:last-child {
     min-height: 0;
-    max-width: 370px;
-    margin: 7px 0 12px;
+    max-width: none;
+    margin: 5px 0 8px;
+    font-size: 9px;
+    line-height: 1.45;
+  }
+
+  .room-hud-controls {
+    gap: 6px;
+    padding: 7px 0;
+  }
+
+  .room-stepper {
+    gap: 5px;
+  }
+
+  .room-stepper button,
+  .room-tour-button {
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  .room-stepper span {
+    min-width: 38px;
+    font-size: 7px;
+  }
+
+  .room-tour-button {
+    padding: 0 9px;
+    font-size: 7px;
+  }
+
+  .room-collection-link {
+    padding-top: 8px;
+    font-size: 8px;
   }
 
   .room-fallback-note {
@@ -362,6 +404,34 @@
 
   .room-entry-link {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 380px) {
+  .room-stage {
+    height: 450px;
+    min-height: 450px;
+  }
+
+  .room-showcase-heading h2 {
+    font-size: 36px;
+  }
+
+  .room-hud {
+    padding: 9px 10px;
+  }
+
+  .room-hud-copy h3 {
+    font-size: 18px;
+  }
+
+  .room-hud-copy > p:last-child {
+    font-size: 8.5px;
+  }
+
+  .room-tour-button {
+    padding: 0 7px;
+    letter-spacing: 0;
   }
 }
 

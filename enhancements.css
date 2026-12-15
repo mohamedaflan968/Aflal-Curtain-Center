@@ -13,7 +13,7 @@ body.nav-open{overflow:hidden}
 .project-card.project-tilt{transform:perspective(1100px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateY(-3px)}
 body:has(.page-shell):not(.admin-page) .page-shell{animation:page-in .28s ease}
 @keyframes page-in{from{opacity:.7}to{opacity:1}}
-@media(max-width:760px){
+@media(max-width:767px){
   body:has(.page-shell) .site-header{height:72px}
   .site-header .site-nav{inset:0 auto 0 100%;width:100%;transform:none;transition:left .35s cubic-bezier(.7,0,.2,1)}
   .site-header .site-nav.open{left:0;transform:none}

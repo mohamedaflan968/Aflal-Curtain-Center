@@ -2,15 +2,13 @@ document.documentElement.classList.add("js-ready");
 
 const introScreen = document.querySelector("[data-intro]");
 if (introScreen && document.documentElement.classList.contains("intro-pending")) {
-  // On mobile the 3D curtains are hidden, so the title card only needs a short beat.
-  const compactIntro = window.matchMedia("(max-width: 760px)").matches;
   window.setTimeout(() => {
     introScreen.classList.add("is-opening");
     window.setTimeout(() => {
       introScreen.remove();
       document.documentElement.classList.remove("intro-pending");
-    }, compactIntro ? 550 : 950);
-  }, compactIntro ? 900 : 1650);
+    }, 950);
+  }, 1650);
 }
 
 const navToggle = document.querySelector(".nav-toggle");
@@ -30,7 +28,7 @@ navToggle?.addEventListener("click", () => {
 siteNav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeNav));
 // Leaving the mobile breakpoint must restore normal page scrolling.
 window.addEventListener("resize", () => {
-  if (window.innerWidth > 760 && document.body.classList.contains("nav-open")) closeNav();
+  if (window.innerWidth > 767 && document.body.classList.contains("nav-open")) closeNav();
 });
 
 const siteHeader = document.querySelector(".site-header");

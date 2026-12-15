@@ -252,7 +252,7 @@ html.intro-pending .intro-screen {
   to { transform: scaleX(1); }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .brand,
   .footer-lockup {
     gap: 7px;
@@ -290,13 +290,32 @@ html.intro-pending .intro-screen {
     font-size: 8px;
   }
 
-  /* Small screens: skip the moving 3D curtains and present the title card directly. */
-  html.intro-pending .intro-screen {
-    background: linear-gradient(155deg, #3a3c2f 0%, #27281f 55%, #1d1e18 100%);
+  /* Keep the curtain reveal, but scale the title card so nothing clips on small screens. */
+  .intro-curtain {
+    width: 50%;
   }
 
-  .intro-curtain {
-    display: none;
+  .intro-content {
+    width: 100%;
+    padding: 18px;
+  }
+
+  .intro-title span {
+    font-size: clamp(40px, 13vw, 62px);
+  }
+
+  .intro-title small {
+    font-size: 9px;
+    letter-spacing: .24em;
+  }
+
+  .intro-tagline {
+    max-width: 260px;
+    font-size: 11px;
+  }
+
+  .intro-progress {
+    margin-top: 24px;
   }
 }
 
