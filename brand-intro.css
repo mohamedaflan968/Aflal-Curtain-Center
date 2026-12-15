@@ -289,6 +289,15 @@ html.intro-pending .intro-screen {
   .intro-kicker {
     font-size: 8px;
   }
+
+  /* Small screens: skip the moving 3D curtains and present the title card directly. */
+  html.intro-pending .intro-screen {
+    background: linear-gradient(155deg, #3a3c2f 0%, #27281f 55%, #1d1e18 100%);
+  }
+
+  .intro-curtain {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

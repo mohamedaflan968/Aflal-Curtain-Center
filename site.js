@@ -2,28 +2,36 @@ document.documentElement.classList.add("js-ready");
 
 const introScreen = document.querySelector("[data-intro]");
 if (introScreen && document.documentElement.classList.contains("intro-pending")) {
+  // On mobile the 3D curtains are hidden, so the title card only needs a short beat.
+  const compactIntro = window.matchMedia("(max-width: 760px)").matches;
   window.setTimeout(() => {
     introScreen.classList.add("is-opening");
     window.setTimeout(() => {
       introScreen.remove();
       document.documentElement.classList.remove("intro-pending");
-    }, 950);
-  }, 1650);
+    }, compactIntro ? 550 : 950);
+  }, compactIntro ? 900 : 1650);
 }
 
 const navToggle = document.querySelector(".nav-toggle");
 const siteNav = document.querySelector(".site-nav");
+const closeNav = () => {
+  siteNav?.classList.remove("open");
+  navToggle?.setAttribute("aria-expanded", "false");
+  navToggle?.setAttribute("aria-label", "Open navigation");
+  document.body.classList.remove("nav-open");
+};
 navToggle?.addEventListener("click", () => {
   const isOpen = siteNav?.classList.toggle("open") ?? false;
   navToggle.setAttribute("aria-expanded", String(isOpen));
   navToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
   document.body.classList.toggle("nav-open", isOpen);
 });
-siteNav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-  siteNav.classList.remove("open");
-  navToggle?.setAttribute("aria-expanded", "false");
-  document.body.classList.remove("nav-open");
-}));
+siteNav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeNav));
+// Leaving the mobile breakpoint must restore normal page scrolling.
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 760 && document.body.classList.contains("nav-open")) closeNav();
+});
 
 const siteHeader = document.querySelector(".site-header");
 const updateHeader = () => siteHeader?.classList.toggle("scrolled", window.scrollY > 40);
@@ -106,11 +114,7 @@ document.addEventListener("click", (event) => {
 });
 
 window.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    siteNav?.classList.remove("open");
-    navToggle?.setAttribute("aria-expanded", "false");
-    document.body.classList.remove("nav-open");
-  }
+  if (event.key === "Escape") closeNav();
 });
 
 // Smooth page transition for internal navigation (keeps existing links/routes intact).
